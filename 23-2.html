@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 HTML CSS JS Mini Projects</title>
+<style>
+body{font-family:Arial;margin:0;transition:.3s}
+.container{max-width:1100px;margin:auto;padding:20px}
+h2{border-bottom:2px solid #ddd;padding-bottom:4px}
+button{padding:6px 10px;margin:4px;cursor:pointer}
+input,textarea,select{padding:6px;margin:4px;width:100%;max-width:320px}
+
+/* Navbar + sticky */
+.header{position:sticky;top:0;background:#333;color:#fff;padding:10px}
+.nav{display:flex;justify-content:space-between;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;margin:0 8px}
+
+/* Gallery */
+.gallery{display:flex;gap:10px;flex-wrap:wrap}
+.gallery img{width:150px;border-radius:6px}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{border:1px solid #ccc;padding:10px;border-radius:8px;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+
+/* Dropdown CSS */
+.dropdown{position:relative;display:inline-block}
+.dropdown-content{display:none;position:absolute;background:#fff;border:1px solid #ccc}
+.dropdown:hover .dropdown-content{display:block}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}
+.modal-box{background:#fff;padding:20px}
+
+/* Slider */
+.slider img{width:200px}
+
+/* Progress */
+.progress{height:20px;background:#eee;width:200px}
+.progress-bar{height:100%;background:green;width:0%}
+
+/* Accordion */
+.acc-content{display:none;padding:5px;border:1px solid #ccc}
+
+/* Tabs */
+.tab-content{display:none;border:1px solid #ccc;padding:10px}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.price{border:1px solid #ccc;padding:10px;text-align:center}
+
+/* Sidebar */
+.sidebar{position:fixed;left:-200px;top:0;width:200px;height:100%;background:#444;color:#fff;padding:10px;transition:.3s}
+.sidebar.open{left:0}
+
+/* Footer */
+.footer{background:#222;color:#fff;padding:10px;text-align:center}
+
+/* Dashboard */
+.dashboard{display:grid;grid-template-columns:200px 1fr;gap:10px}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid #ccc;cursor:pointer}
+.faq-content{display:none}
+
+/* Scroll top */
+#topBtn{position:fixed;bottom:20px;right:20px;display:none}
+
+.dark{background:#111;color:#eee}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="nav">
+    <div>Site</div>
+    <div><a href="#">Home</a><a href="#">About</a></div>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar">Sidebar<br><button onclick="toggleSidebar()">Close</button></div>
+
+<div class="container">
+
+<h2>1 Login</h2>
+<form id="loginForm"><input id="user"><input id="pass" type="password"><button>Login</button><p id="loginMsg"></p></form>
+
+<h2>2 Background</h2>
+<button onclick="document.body.style.background='lightblue'">Change</button>
+
+<h2>3 Gallery</h2>
+<div class="gallery"><img src="https://picsum.photos/200?1"><img src="https://picsum.photos/200?2"><img src="https://picsum.photos/200?3"><img src="https://picsum.photos/200?4"></div>
+
+<h2>4 Password Toggle</h2>
+<input type="password" id="p"><button onclick="p.type=p.type==='password'?'text':'password'">Toggle</button>
+
+<h2>5 Counter</h2>
+<p id="count">0</p><button onclick="count.innerText++">+</button><button onclick="count.innerText--">-</button>
+
+
+<h2>6 Responsive Navbar (Flexbox)</h2>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;background:#555;color:#fff;padding:10px">
+  <div>Logo</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="#" style="color:#fff">Home</a>
+    <a href="#" style="color:#fff">Services</a>
+    <a href="#" style="color:#fff">Contact</a>
+  </div>
+</div>
+
+<h2>7 Calculator</h2>
+<input id="calc" readonly>
+<br>
+<button onclick="pressCalc('7')">7</button>
+<button onclick="pressCalc('8')">8</button>
+<button onclick="pressCalc('9')">9</button>
+<button onclick="pressCalc('/')">/</button><br>
+<button onclick="pressCalc('4')">4</button>
+<button onclick="pressCalc('5')">5</button>
+<button onclick="pressCalc('6')">6</button>
+<button onclick="pressCalc('*')">*</button><br>
+<button onclick="pressCalc('1')">1</button>
+<button onclick="pressCalc('2')">2</button>
+<button onclick="pressCalc('3')">3</button>
+<button onclick="pressCalc('-')">-</button><br>
+<button onclick="pressCalc('0')">0</button>
+<button onclick="calcResult()">=</button>
+<button onclick="pressCalc('+')">+</button>
+
+<h2>8 Theme Toggle</h2>
+<button onclick="document.body.classList.toggle('dark')">Toggle Dark/Light</button>
+
+<h2>9 Form Display Below</h2>
+<form onsubmit="showData(event)">
+<input id="fname" placeholder="Name">
+<input id="femail" placeholder="Email">
+<button>Submit</button>
+</form>
+<div id="formOut"></div>
+
+<h2>10 Hide/Show Paragraph</h2>
+<button onclick="para.style.display=para.style.display==='none'?'block':'none'">Toggle Paragraph</button>
+<p id="para">This is a sample paragraph.</p>
+
+
+
+<h2>11 Cards Grid</h2>
+<div class="cards"><div class="card">Card</div><div class="card">Card</div><div class="card">Card</div></div>
+
+<h2>12 Char Counter</h2>
+<textarea id="ta"></textarea><p id="char">0</p>
+
+<h2>13 CSS Dropdown</h2>
+<div class="dropdown">Menu<div class="dropdown-content">Item1<br>Item2</div></div>
+
+<h2>14 Modal</h2>
+<button onclick="modal.style.display='flex'">Open</button>
+<div class="modal" id="modal"><div class="modal-box">Hello<button onclick="modal.style.display='none'">Close</button></div></div>
+
+<h2>15 Slider</h2>
+<div class="slider"><img id="slide" src="https://picsum.photos/200?1"><br><button onclick="prev()">Prev</button><button onclick="next()">Next</button></div>
+
+<h2>16 Email Validate</h2>
+<input id="email"><button onclick="checkEmail()">Check</button><p id="emailMsg"></p>
+
+<h2>17 Progress</h2>
+<div class="progress"><div class="progress-bar" id="bar"></div></div><button onclick="incBar()">+</button>
+
+<h2>18 Sticky Header</h2>
+<p>Scroll the page — the top header stays fixed (CSS <code>position:sticky</code>).</p>
+
+
+<h2>19 Todo</h2>
+<input id="task"><button onclick="addTask()">Add</button><ul id="list"></ul>
+
+<h2>20 Todo Delete</h2>
+<p>Click delete to remove task</p>
+<ul id="list2"></ul>
+<input id="task2"><button onclick="addTask2()">Add Task</button>
+
+<h2>21 Search Filter</h2>
+<input id="search"><ul id="searchList"><li>Apple</li><li>Banana</li><li>Mango</li></ul>
+
+<h2>22 Clock</h2>
+<p id="clock"></p>
+
+<h2>23 Typing</h2>
+<p id="typing"></p>
+
+<h2>24 Accordion</h2>
+<div onclick="toggleAcc(this)">Title</div><div class="acc-content">Content</div>
+
+<h2>25 Scroll Top</h2>
+<button id="topBtn" onclick="scrollTo(0,0)">Top</button>
+
+<h2>26 Rating</h2>
+<div id="stars"></div>
+
+<h2>27 Password Strength</h2>
+<input type="password" id="psw" placeholder="Enter password">
+<p id="strength"></p>
+
+
+<h2>28 Tabs</h2>
+<button onclick="showTab(0)">Tab1</button><button onclick="showTab(1)">Tab2</button>
+<div class="tab-content">Content1</div><div class="tab-content">Content2</div>
+
+<h2>29 Pricing</h2>
+<div class="pricing"><div class="price">Basic</div><div class="price">Pro</div></div>
+
+<h2>30 Image Preview</h2>
+<input type="file" onchange="preview(event)"><br><img id="prevImg" width="100">
+
+<h2>31 BMI</h2>
+<input id="h" placeholder="Height m"><input id="w" placeholder="Weight kg"><button onclick="bmi()">Calc</button><p id="bmi"></p>
+
+<h2>32 Countdown</h2>
+<p id="cd"></p>
+
+<h2>33 Sidebar</h2>
+<button onclick="toggleSidebar()">Open</button>
+
+<h2>34 Table Add Row</h2>
+<table border="1" id="tbl"><tr><th>Name</th></tr></table><button onclick="addRow()">Add</button>
+
+<h2>35 localStorage Form</h2>
+<input id="ls"><button onclick="saveLS()">Save</button>
+
+<h2>36 Quiz</h2>
+<p>2+2?</p><button onclick="quiz(4)">4</button><button onclick="quiz(3)">3</button><p id="quizMsg"></p>
+
+<h2>37 Product Card Hover</h2>
+<div class="card" style="width:200px">
+  <img src="https://picsum.photos/200?prod" style="width:100%;border-radius:6px">
+  <h4>Product</h4>
+  <p>$10</p>
+</div>
+
+<h2>38 Responsive Footer</h2>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;background:#222;color:#fff;padding:10px">
+  <div>© 2026 MySite</div>
+  <div style="display:flex;gap:10px">
+    <span>🌐</span><span>🐦</span><span>📘</span>
+  </div>
+</div>
+
+
+
+
+
+<h2>39 Theme Colors</h2>
+<button onclick="document.body.style.background='pink'">Pink</button>
+<button onclick="document.body.style.background='lightgreen'">Green</button>
+
+<h2>40 Live Suggest</h2>
+<input id="suggest"><div id="sugBox"></div>
+
+<h2>41 Cart Count</h2>
+<button onclick="cart++">Add</button><p id="cart">0</p>
+
+<h2>42 Multi Step</h2>
+<div id="step1">Step1<button onclick="nextStep()">Next</button></div>
+<div id="step2" style="display:none">Step2</div>
+
+<h2>43 Drag Drop</h2>
+<div draggable="true" ondragstart="drag(event)" id="drag">Drag</div>
+<div ondrop="drop(event)" ondragover="event.preventDefault()" style="border:1px solid"></div>
+
+<h2>44 Notes</h2>
+<input id="note"><button onclick="addNote()">Add</button><ul id="notes"></ul>
+
+<h2>45 Stopwatch</h2>
+<p id="sw">0</p><button onclick="startSW()">Start</button><button onclick="stopSW()">Stop</button>
+
+<h2>46 Filter Gallery</h2>
+<button onclick="filterImg('all')">All</button><button onclick="filterImg('1')">1</button>
+<div><img class="fimg 1" src="https://picsum.photos/100?1"><img class="fimg 2" src="https://picsum.photos/100?2"></div>
+
+<h2>47 FAQ</h2>
+<div class="faq-item" onclick="toggleFAQ(this)">Q<div class="faq-content">A</div></div>
+
+<h2>48 Dashboard</h2>
+<div class="dashboard"><div>Menu</div><div>Content</div></div>
+
+<h2>49 Prevent Submit if Invalid</h2>
+<form id="valForm">
+  <input id="vname" placeholder="Name (required)">
+  <input id="vmail" placeholder="Email (required)">
+  <button>Submit</button>
+  <p id="vmsg" style="color:red"></p>
+</form>
+
+<h2>50 Pagination</h2>
+<ul id="pageList"></ul><button onclick="page(-1)">Prev</button><button onclick="page(1)">Next</button>
+
+</div>
+
+<div class="footer">Footer</div>
+
+<script>
+loginForm.onsubmit=e=>{e.preventDefault();loginMsg.innerText=(!user.value||!pass.value)?'Fill all':'OK'}
+
+ta.oninput=()=>char.innerText=ta.value.length
+
+let imgs=[1,2,3,4],i=0
+function next(){i=(i+1)%imgs.length;slide.src=`https://picsum.photos/200?${imgs[i]}`}
+function prev(){i=(i-1+imgs.length)%imgs.length;slide.src=`https://picsum.photos/200?${imgs[i]}`}
+
+function checkEmail(){emailMsg.innerText=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email.value)?'Valid':'Invalid'}
+
+let p=0;function incBar(){p+=10;if(p>100)p=100;bar.style.width=p+'%'}
+
+function addTask(){let li=document.createElement('li');li.innerText=task.value;li.onclick=()=>li.remove();list.appendChild(li)}
+
+search.oninput=()=>{[...searchList.children].forEach(li=>li.style.display=li.innerText.toLowerCase().includes(search.value.toLowerCase())?'':'none')}
+
+setInterval(()=>clock.innerText=new Date().toLocaleTimeString(),1000)
+
+let txt='Hello World',ti=0;setInterval(()=>{typing.innerText=txt.slice(0,ti++%txt.length)},200)
+
+function toggleAcc(el){let c=el.nextElementSibling;c.style.display=c.style.display?'':'block'}
+
+window.onscroll=()=>topBtn.style.display=scrollY>200?'block':'none'
+
+for(let s=1;s<=5;s++){let span=document.createElement('span');span.innerText='★';span.onclick=()=>alert(s);stars.appendChild(span)}
+
+function showTab(n){document.querySelectorAll('.tab-content').forEach((t,i)=>t.style.display=i==n?'block':'none')}
+
+function preview(e){prevImg.src=URL.createObjectURL(e.target.files[0])}
+
+function bmi(){bmi.innerText=w.value/(h.value*h.value)}
+
+let cd=10;setInterval(()=>{if(cd>=0)cd--,document.getElementById('cd').innerText=cd},1000)
+
+function toggleSidebar(){sidebar.classList.toggle('open')}
+
+function addRow(){let r=tbl.insertRow();r.insertCell(0).innerText='Row'}
+
+function saveLS(){localStorage.setItem('data',ls.value)}
+
+function quiz(a){quizMsg.innerText=a==4?'Correct':'Wrong'}
+
+let suggestions=['apple','banana','mango'];suggest.oninput=()=>{sugBox.innerHTML=suggestions.filter(s=>s.includes(suggest.value)).join('<br>')}
+
+let cart=0;setInterval(()=>document.getElementById('cart').innerText=cart,200)
+
+function nextStep(){step1.style.display='none';step2.style.display='block'}
+
+function drag(e){e.dataTransfer.setData('text',e.target.id)}
+function drop(e){e.preventDefault();e.target.appendChild(document.getElementById(e.dataTransfer.getData('text')))}
+
+function addNote(){let li=document.createElement('li');li.innerText=note.value;li.onclick=()=>li.remove();notes.appendChild(li)}
+
+let sw=0,timer;function startSW(){timer=setInterval(()=>sw.innerText=++sw,1000)}
+function stopSW(){clearInterval(timer)}
+
+function filterImg(c){document.querySelectorAll('.fimg').forEach(i=>i.style.display=(c=='all'||i.classList.contains(c))?'':'none')}
+
+function toggleFAQ(el){let c=el.querySelector('.faq-content');c.style.display=c.style.display?'':'block'}
+
+let pageIndex=0;let data=[...Array(20).keys()];function render(){pageList.innerHTML=data.slice(pageIndex,pageIndex+5).map(i=>'<li>'+i+'</li>').join('')}
+function page(d){pageIndex=Math.max(0,Math.min(data.length-5,pageIndex+d*5));render()}render()
+</script>
+</body>
+</html>
